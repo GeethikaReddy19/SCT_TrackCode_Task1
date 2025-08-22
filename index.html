@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Navbar Background Color on Scroll</title>
+  <style>
+    /* Base navbar: transparent */
+    #navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background-color: transparent;
+      padding: 20px 40px;
+      transition: background-color 0.3s ease, padding 0.3s ease;
+      z-index: 1000;
+    }
+    #navbar ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      margin: 0;
+      padding: 0;
+    }
+    #navbar ul li {
+      margin: 0 15px;
+    }
+    #navbar ul li a {
+      text-decoration: none;
+      color: #333;
+      font-size: 16px;
+      transition: color 0.3s, border-bottom 0.3s;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 5px;
+    }
+    #navbar ul li a:hover {
+      color: #007BFF;
+      border-bottom-color: #007BFF;
+    }
+
+    /* Scrolled state: color changes here */
+    #navbar.scrolled {
+      background-color: #e90707de; /* Change to your desired color */
+      padding: 10px 40px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+    /* Optionally change link color when scrolled */
+    #navbar.scrolled ul li a {
+      color: #fff;
+    }
+    #navbar.scrolled ul li a:hover {
+      color: #ff0;
+      border-bottom-color: #ff0;
+    }
+
+    /* Page layout */
+    body {
+      margin: 0;
+      font-family: sans-serif;
+    }
+    main {
+      margin-top: 120px;
+      padding: 20px;
+    }
+    .section {
+      height: 800px;
+      border-bottom: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+
+<nav id="navbar">
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+  <div id="home" class="section"><h2>Home</h2></div>
+  <div id="features" class="section"><h2>Features</h2></div>
+  <div id="pricing" class="section"><h2>Pricing</h2></div>
+  <div id="contact" class="section"><h2>Contact</h2></div>
+</main>
+
+<script>
+  // JavaScript to toggle the scrolled class on scroll
+  document.addEventListener("DOMContentLoaded", function() {
+    const navbar = document.getElementById("navbar");
+    if (!navbar) return;
+
+    window.addEventListener("scroll", function() {
+      if (window.scrollY > 50) {  // scroll threshold
+        navbar.classList.add("scrolled");
+      } else {
+        navbar.classList.remove("scrolled");
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
+
+
+
+
